@@ -1838,18 +1838,18 @@ function flashStatus(text, ms=1600){
    language) plus a compressed long-term memory. The effective system prompt is
    composed from these on every request, mirroring ContextTranslate's design. */
 const SCENARIO_PRESETS = [
-  { emoji:"🎮", title:"Discord 游戏联机", lang:"English",
-    desc:"在 Discord 上和海外网友联机打游戏打字聊天，语气要极度口语化、搞笑自然，多用网络流行缩写（如 lol, tbh, ggwp, cracked）和表情符号。" },
-  { emoji:"💻", title:"GitHub 开源协作", lang:"English",
-    desc:"在 GitHub Issue 或 Pull Request 中与全球开源开发者进行技术讨论，语气要求专业、严谨、客观，礼貌且精炼，使用地道的软件工程术语。" },
-  { emoji:"📧", title:"外企商务邮件", lang:"English",
-    desc:"撰写或回复跨国团队的商务协作邮件，语气要求专业、得体、礼貌且职场化，人称称呼得当地道，使用标准的职场英文格式。" },
-  { emoji:"🌸", title:"二次元同好交流", lang:"日本語 (Japanese)",
-    desc:"在社交平台与日本二次元/动漫同好交流，语气要极其热情、软萌，多用语气词和二次元常用梗，结尾加上符合氛围的颜文字（如 🌸, www, 🥺）。" },
-  { emoji:"✈️", title:"日常旅游交际", lang:"日本語 (Japanese)",
-    desc:"用于日常旅行、问路、点餐或简单的社交聊天，语气要求简单、清晰、礼貌且实用，避免复杂的书面语，多用常用的口语交际句式。" },
-  { emoji:"🗣️", title:"地道口语陪练", lang:"English",
-    desc:"扮演一位友好的母语外教，用自然地道的口语和我聊天练习。先简短回应我的内容，再自然地把话题延续下去；如果我有明显的表达错误，用括号温和地给出更地道的说法。" }
+  { emoji:"🎮", title:"Discord Gaming Chat", lang:"English",
+    desc:"Chat on Discord with overseas gamers while playing together. Keep it very casual and naturally funny — use popular internet slang (lol, tbh, ggwp, cracked) and emojis freely." },
+  { emoji:"💻", title:"GitHub Open Source", lang:"English",
+    desc:"Discuss technical topics in GitHub Issues or Pull Requests with developers worldwide. Be professional, precise, and objective — polite and concise, using standard software engineering terminology." },
+  { emoji:"📧", title:"Business Email", lang:"English",
+    desc:"Write or reply to business emails for cross-team collaboration. Keep the tone professional, appropriate, and polished — use proper workplace English with standard formatting." },
+  { emoji:"🌸", title:"Anime Fan Chat", lang:"日本語 (Japanese)",
+    desc:"Chat with Japanese anime/manga fans on social platforms. Be very enthusiastic and warm, use common anime expressions and fandom slang, and end messages with fitting emoticons (🌸, www, 🥺)." },
+  { emoji:"✈️", title:"Travel Conversation", lang:"日本語 (Japanese)",
+    desc:"For everyday travel situations — asking directions, ordering food, or casual small talk. Keep it simple, clear, and polite; avoid formal written language and favour common spoken phrases." },
+  { emoji:"🗣️", title:"Speaking Practice", lang:"English",
+    desc:"Act as a friendly native-speaker tutor chatting naturally for speaking practice. Respond briefly to what I say, then keep the conversation going; if I make a clear mistake, gently show a more natural phrasing in brackets." }
 ];
 
 /* Compose the system prompt actually sent to the model. */
