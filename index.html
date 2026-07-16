@@ -748,8 +748,7 @@ const detectLang = () => {
     const saved = localStorage.getItem("chatbox_lite_lang");
     if(saved==="en"||saved==="zh") return saved;
   }catch{}
-  const n = (navigator.language||"").toLowerCase();
-  return n.startsWith("zh") ? "zh" : "en";
+  return "en";
 };
 const DEFAULT_STATE = {
   theme: "light",
