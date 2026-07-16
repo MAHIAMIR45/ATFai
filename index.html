@@ -411,11 +411,18 @@ html[data-theme="dark"] .alert{background:#3a2e10;color:#f5d57a;border-color:#5a
 .cli-input-row input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;background:transparent;color:transparent;caret-color:transparent;padding:0;font:inherit;border-radius:0}
 .cli-input-row input:focus{border-color:transparent;outline:none}
 .cli-input-row.busy{opacity:.7}
-.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--fg-2);text-align:center;padding:40px}
-.empty-state h2{font-size:22px;margin:0 0 8px;color:var(--fg)}
-.empty-state .prompts{margin-top:24px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:600px;width:100%}
-.empty-state .prompts button{padding:12px;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;text-align:left;font-size:13px;color:var(--fg)}
-.empty-state .prompts button:hover{border-color:var(--accent)}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:40px;animation:esFadeIn .5s ease}
+@keyframes esFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.es-brand{display:flex;flex-direction:column;align-items:center;margin-bottom:36px}
+.es-spark{font-size:32px;margin-bottom:12px;background:linear-gradient(135deg,var(--accent),#6ee7e7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 12px rgba(15,181,160,.35))}
+.es-title{font-size:42px;font-weight:800;letter-spacing:-1.5px;margin:0 0 6px;line-height:1;background:linear-gradient(135deg,var(--fg) 30%,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.es-byline{font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin:0 0 14px;opacity:.9}
+.es-sub{font-size:14px;color:var(--fg-2);margin:0;max-width:380px;line-height:1.6}
+.empty-state .prompts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:520px;width:100%}
+.empty-state .prompts button{padding:14px 16px;background:var(--bg-2);border:1px solid var(--border);border-radius:14px;text-align:left;font-size:13px;color:var(--fg);cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s;display:flex;flex-direction:column;gap:4px}
+.empty-state .prompts button .p-icon{font-size:18px;line-height:1}
+.empty-state .prompts button .p-label{font-weight:600;color:var(--fg);font-size:13px}
+.empty-state .prompts button:hover{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,181,160,.12);transform:translateY(-1px)}
 /* Welcome-chat suggestion chips */
 .welcome-suggestions{max-width:840px;margin:0 auto;padding:0 20px 8px;display:flex;flex-wrap:wrap;gap:8px}
 .welcome-suggestions button{padding:6px 12px;background:var(--bg-2);border:1px solid var(--border);border-radius:18px;font-size:12.5px;color:var(--fg);cursor:pointer;transition:all .15s}
@@ -470,8 +477,8 @@ html[data-theme="dark"] .alert{background:#3a2e10;color:#f5d57a;border-color:#5a
 
   /* Empty state */
   .empty-state{padding:24px 18px}
-  .empty-state h2{font-size:19px}
-  .empty-state .prompts{grid-template-columns:1fr;gap:8px;margin-top:18px}
+  .es-title{font-size:32px}
+  .empty-state .prompts{grid-template-columns:1fr;gap:8px;margin-top:0}
 
   /* Settings modal: full-screen on mobile */
   .modal-mask{align-items:stretch;justify-content:stretch}
@@ -574,7 +581,7 @@ html[data-theme="dark"] .alert{background:#3a2e10;color:#f5d57a;border-color:#5a
     <div class="top-bar">
       <button class="icon-btn menu-btn" id="menuBtn">☰</button>
       <span class="title" id="chatTitle">New chat</span>
-      <div class="mode-switch" role="tablist" aria-label="View mode">
+      <div class="mode-switch" role="tablist" aria-label="View mode" style="display:none">
         <button type="button" class="mode-tab active" id="chatModeBtn" data-mode="chat" data-i18n="mode.chat">Chat</button>
         <button type="button" class="mode-tab" id="cliModeBtn" data-mode="cli" data-i18n="mode.cli">CLI</button>
       </div>
@@ -912,15 +919,20 @@ const I18N = {
     "modal.cancel":"Cancel",
     "modal.save":"Save",
     "drag.overlay":"🗎 Drop files to add to the conversation",
-    "empty.title":"Start a conversation",
-    "empty.subtitle":"Pick a model and type below. Paste/drop images and files supported.",
+    "empty.title":"ATF Ai",
+    "empty.byline":"By Mian Amir",
+    "empty.subtitle":"Your intelligent assistant. Pick a model and start typing below.",
     "empty.prompt.1.label":"Explain a concept",
+    "empty.prompt.1.icon":"💡",
     "empty.prompt.1.text":"Explain the core idea of the Transformer in three sentences.",
     "empty.prompt.2.label":"Write code",
+    "empty.prompt.2.icon":"💻",
     "empty.prompt.2.text":"Write a Python decorator that implements function caching (with LRU), and include tests.",
     "empty.prompt.3.label":"Translate / polish",
+    "empty.prompt.3.icon":"🌐",
     "empty.prompt.3.text":"Translate the following paragraph into natural English:\n\n(paste your text)",
     "empty.prompt.4.label":"Plan an itinerary",
+    "empty.prompt.4.icon":"🗺️",
     "empty.prompt.4.text":"Give me a compact 5-day itinerary for Tokyo.",
     "msg.copy":"Copy",
     "msg.copied":"Copied",
@@ -2436,11 +2448,15 @@ function renderMessages(){
   const chat = currentChat();
   box.innerHTML = "";
   if(!chat || chat.messages.length===0){
-    const mkBtn = (n)=>`<button data-p="${escapeHtml(t("empty.prompt."+n+".text"))}">${escapeHtml(t("empty.prompt."+n+".label"))}</button>`;
+    const mkBtn = (n)=>`<button data-p="${escapeHtml(t("empty.prompt."+n+".text"))}"><span class="p-icon">${escapeHtml(t("empty.prompt."+n+".icon"))}</span><span class="p-label">${escapeHtml(t("empty.prompt."+n+".label"))}</span></button>`;
     box.innerHTML = `
       <div class="empty-state">
-        <h2>${escapeHtml(t("empty.title"))}</h2>
-        <p>${escapeHtml(t("empty.subtitle"))}</p>
+        <div class="es-brand">
+          <div class="es-spark">✦</div>
+          <h1 class="es-title">${escapeHtml(t("empty.title"))}</h1>
+          <p class="es-byline">${escapeHtml(t("empty.byline"))}</p>
+          <p class="es-sub">${escapeHtml(t("empty.subtitle"))}</p>
+        </div>
         <div class="prompts">
           ${mkBtn(1)}${mkBtn(2)}${mkBtn(3)}${mkBtn(4)}
         </div>
