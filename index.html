@@ -760,7 +760,7 @@ const DEFAULT_STATE = {
     openai: { base:"https://bb9ce817-4178-4a83-8cff-f1e6a2e4507c-00-26fvbji4nkddx.sisko.replit.dev/v1", key:"sk-7c8cd01e4b7231e2-152c1a-2fa42670", models:"oc/big-pickle\noc/deepseek-v4-flash-free\noc/mimo-v2.5-free\noc/hy3-free\noc/nemotron-3-ultra-free\noc/north-mini-code-free\nqwen-web/qwen3.7-max\nqwen-web/qwen3.7-plus\nqwen-web/qwen3.6-plus\nollamacloud/minimax-m3\nollamacloud/gemma4:31b\nollamacloud/nemotron-3-super\nollamacloud/gpt-oss:20b\nollamacloud/minimax-m2.1\nollamacloud/nemotron-3-nano:30b\nollamacloud/qwen3-coder-next\nollamacloud/devstral-small-2:24b\nollamacloud/gemma3:27b\nollamacloud/gemma3:4b\nollamacloud/gemma3:12b\nollamacloud/ministral-3:8b\nollamacloud/minimax-m2.5\nollamacloud/ministral-3:14b\nmistral/mistral-large-latest\nmistral/mistral-medium-3-5\nmistral/mistral-small-latest\nmistral/devstral-latest\nmistral/codestral-latest\nmcode/mimo-auto\nhf/zai-org/GLM-4.6V-Flash\nhf/baidu/ERNIE-4.5-VL-424B-A47B-Base-PT\nhf/google/gemma-4-26B-A4B-it\nhf/google/gemma-4-31B-it\nhf/MiniMaxAI/MiniMax-M2.7\nhf/openai/gpt-oss-20b\nhf/deepseek-ai/DeepSeek-V4-Pro\nhf/deepseek-ai/DeepSeek-V4-Flash\nhf/Qwen/Qwen3.5-397B-A17B\nhf/Qwen/Qwen3.6-35B-A3B\nhf/deepseek-ai/DeepSeek-V3\nhf/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B\nhf/swiss-ai/Apertus-8B-Instruct-2509\nhf/moonshotai/Kimi-K2.7-Code\nhf/deepreinforce-ai/Ornith-1.0-35B\nhf/prism-ml/Ternary-Bonsai-27B-gguf\nhf/Qwen/Qwen2.5-7B-Instruct" },
     claude: { base:"https://api.anthropic.com/v1", key:"", models:"claude-opus-4-5\nclaude-sonnet-4-5\nclaude-haiku-4-5" },
     gemini: { base:"https://generativelanguage.googleapis.com/v1beta", key:"", models:"gemini-2.0-flash-exp\ngemini-1.5-pro\ngemini-1.5-flash" },
-    ollama: { base:"http://localhost:11434", key:"", models:"llama3.2\nqwen2.5:7b\nllava\ndeepseek-r1:7b", protocol:"auto" }
+    ollama: { base:"http://localhost:11434", key:"", models:"", protocol:"auto" }
   },
   general: {
     systemPrompt:"You are a helpful assistant. Answer in the user's language.",
@@ -2170,6 +2170,8 @@ function openaiVendorLabel(base){
     if(["www","com","cn","net","org","io","co"].includes(main) && parts[1]) main = parts[1];
     if(!main) return "OpenAI";
     if(KNOWN_VENDORS[main]) return KNOWN_VENDORS[main];
+    // UUID-style or very long subdomains (e.g. Replit proxy hostnames) → fall back to generic label
+    if(main.length > 20 || /^[0-9a-f]{8}/i.test(main)) return "OpenAI";
     return main.charAt(0).toUpperCase() + main.slice(1);
   }catch{ return "OpenAI"; }
 }
